@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Navigate, useLocation, useSearchParams } from 'react-router';
 import { safeReturnPath } from '../lib/returnPath';
 import { useSession } from '../lib/session';
+import { nikoHere } from '../lib/superiorNiko';
 import { AccountScheduled } from '../routes/AccountScheduled';
 
 function Loading() {
@@ -22,7 +23,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   const loc = useLocation();
   if (user === undefined) return <Loading />;
   if (!user) {
-    const next = safeReturnPath(`${loc.pathname}${loc.search}`);
+    const next = safeReturnPath(`${loc.pathname}${loc.search}${nikoHere(loc.hash) ? loc.hash : ''}`);
     return <Navigate to={next === '/' ? '/sign-in' : `/sign-in?next=${encodeURIComponent(next)}`} replace />;
   }
   // While the account is scheduled for deletion, every signed-in page is the Restore screen.

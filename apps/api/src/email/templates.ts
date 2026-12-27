@@ -78,7 +78,15 @@ export function passkeyChangeEmail(e: PasskeyChangeEmail): { subject: string; ht
       : `A passkey was removed from your account in ${e.where} on ${when}.`;
   const advice =
     'If this was you, there’s nothing to do. If it wasn’t, sign in, remove any passkey you don’t recognise and reply to this email so we can help.';
+  return notice(subject, what, advice);
+}
 
+/** A short security notice: what happened, and what to do if it wasn't you. */
+function notice(
+  subject: string,
+  what: string,
+  advice: string,
+): { subject: string; html: string; text: string } {
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>${escapeHtml(subject)}</title></head>
 <body style="margin:0;padding:0;background:#F4F6F9;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0D1117;">
@@ -93,6 +101,16 @@ export function passkeyChangeEmail(e: PasskeyChangeEmail): { subject: string; ht
 </td></tr></table></body></html>`;
   const text = [subject, '', what, '', advice].join('\n');
   return { subject, html, text };
+}
+
+/** Sent when a code to link Superior Niko is made: a link lasts until it's ended, so it shouldn't go unnoticed. */
+export function nikoCodeEmail(at: Date): { subject: string; html: string; text: string } {
+  const when = `${at.toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' })} UTC`;
+  return notice(
+    'A code to link Superior Niko was made',
+    `Someone signed in to your Zephyr account made a code to link Superior Niko on ${when}. Once linked, it can see the names of your albums, your share links, what guests picked and the people you named. It can’t see your photos or change anything.`,
+    'If this was you, there’s nothing to do. If it wasn’t, open Settings › Account & security, choose “End the link”, and reply to this email so we can help.',
+  );
 }
 
 export interface AccountDeletionEmail {

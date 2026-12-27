@@ -428,7 +428,8 @@ describe('library routes take the owner only from the library context', () => {
   ];
 
   it('covers every route file that passes p_owner (new files must be classified)', () => {
-    const personal = new Set(['me.ts', 'team.ts', 'billing.ts']);
+    // niko.ts has no session: its owners are the token's member and that member's own list_libraries.
+    const personal = new Set(['me.ts', 'team.ts', 'billing.ts', 'niko.ts']);
     const withOwner = Object.keys(sources).filter((f) => /p_owner/.test(sources[f] ?? ''));
     expect(withOwner.length).toBeGreaterThan(5);
     // Phase 8 staff routes name members and owners by id on purpose (every staff function re-checks the role).

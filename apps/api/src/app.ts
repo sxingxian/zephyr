@@ -13,6 +13,7 @@ import { galleryRoutes } from './routes/galleries';
 import { guestRoutes } from './routes/guest';
 import { inviteRoutes } from './routes/invites';
 import { meRoutes } from './routes/me';
+import { meNikoRoutes, nikoRoutes } from './routes/niko';
 import { photoRoutes } from './routes/photos';
 import { publicRoutes } from './routes/public';
 import { recipeRoutes } from './routes/recipes';
@@ -65,6 +66,7 @@ app.route('/api', publicRoutes);
 app.route('/api/v1/auth', appAuthRoutes);
 // Before /api/v1/me, so its own guards answer these paths.
 app.route('/api/v1/me/branding', brandingRoutes);
+app.route('/api/v1/me/niko', meNikoRoutes);
 app.route('/api/v1/me', meRoutes);
 app.route('/api/v1/invites', inviteRoutes);
 app.route('/api/v1/uploads', uploadRoutes);
@@ -80,6 +82,8 @@ app.route('/api/v1/team', teamRoutes);
 // Sharing (phase 5): members' galleries, and guests (the link token is the capability).
 app.route('/api/v1/galleries', galleryRoutes);
 app.route('/api/v1/g', guestRoutes);
+// Superior Niko's server (a member's own token from a one-time code; no cookies, so no Origin check).
+app.route('/api/v1/niko', nikoRoutes);
 // Billing (phase 7): the member's own plan, public prices, and Stripe's webhook (signature-authenticated,
 // outside the Origin/JSON/session middleware; it carries no cookies).
 app.route('/api/v1/billing', billingRoutes);

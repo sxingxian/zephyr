@@ -24,6 +24,7 @@ export const APP_API = {
   myPasskeyOptions: '/api/v1/me/passkeys/options', // POST {} + ACCOUNT_ACTION_HEADER → 200 PasskeyOptions (registration; spends a passkey_add link) | 403 account_action_*
   myPasskeyVerify: '/api/v1/me/passkeys/verify', // POST PasskeyVerifyBody → 201 { passkey: Passkey } | 403 account_action_required (no grant for this challenge)
   myPasskey: (id: string) => `/api/v1/me/passkeys/${encodeURIComponent(id)}`, // PATCH {friendlyName} | DELETE + ACCOUNT_ACTION_HEADER → 204 (DELETE: 403 account_action_*)
+  myNiko: '/api/v1/me/niko', // GET → { linked } · POST {} → 201 { code } | 403 reauth_required · DELETE → 204
   invitePreview: '/api/v1/invites/preview', // POST { token } → 200 InvitePreview | 404 invite_invalid
   inviteRedeem: '/api/v1/invites/redeem', // POST InviteRedeemBody → 200 SessionResponse | 404 invite_invalid
   inviteCode: '/api/v1/invites/code', // POST InviteCodeBody → 202 Accepted (same reply whether or not the code is valid)

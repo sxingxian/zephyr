@@ -282,4 +282,17 @@
     - **Never** on the landing origin: /admin lives there, so the landing still loads nothing third-party except
       Turnstile.
 
+19. **Superior Niko (optional, app.midnightpoetry.studio):**
+    - A member may link it with a one-time, ten-minute code from Settings. It's swapped for a token kept only as a
+      SHA-256 hash (the code as an HMAC). The token isn't a session: it asks six fixed questions, 120
+      times an hour, and can end the link. It stops working while an account is suspended or scheduled
+      for deletion, and goes when the account does.
+    - Answers are words, and only what the member can see in the app: album and share link names, counts and dates, what
+      guests picked and wrote, names the member gave to people, and storage used. Team libraries count as far as the
+      member's role goes (`list_libraries`, `ROLE_CAN`), read fresh each time. Never a photo, face data, a link or a
+      passcode. Superior Niko's AI reads guests' and people's names only after the member says yes there.
+    - A link outlives the session, so making a code needs a sign-in in the last 10 minutes, and the account is emailed.
+      **Residual risk:** within those 10 minutes, a script on a library page (item 18) could make a code as it could
+      make a share link. The member sees it in Settings and in the email, and can end it there.
+
 See the design decisions doc and `docs/phase-8.md` for the details.

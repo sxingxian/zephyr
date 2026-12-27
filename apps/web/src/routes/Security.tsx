@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 import { DeleteAccountCard } from '../components/DeleteAccount';
 import { SettingsNav } from '../components/SettingsNav';
 import { Shell } from '../components/Shell';
+import { SuperiorNikoCard } from '../components/SuperiorNiko';
 import { requestAccountAction } from '../lib/accountActions';
 import { ApiFailure, api, errorMessage } from '../lib/api';
 import { passkeysSupported } from '../lib/passkey';
@@ -233,6 +234,7 @@ export function Security() {
               </div>
             )}
           </Card>
+          <SuperiorNikoCard />
           <Card>
             <Row icon="logout" title="Sign out" sub="Signs out of Zephyr on this device.">
               <Button kind="danger" size="sm" icon="logout" onClick={doSignOut}>

@@ -8,6 +8,9 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 import { createRouter } from './App';
+import { noteNiko } from './lib/superiorNiko';
+
+noteNiko();
 
 const root = document.getElementById('root');
 if (root) {
