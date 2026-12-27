@@ -9,3 +9,7 @@ onlyBuiltDependencies:
   - esbuild
   - sharp
   - workerd
+
+# css-select (through Astro's svgo, build time only) still asks for a domutils with two published high advisories.
+overrides:
+  domutils: ^4.1.0

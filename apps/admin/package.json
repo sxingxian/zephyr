@@ -18,7 +18,7 @@
     "@zephyr/ui": "workspace:*",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "react-router": "^8.5.0"
+    "react-router": "^8.5.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
@@ -27,7 +27,7 @@
     "@testing-library/react": "^16.3.0",
     "jsdom": "^30.1.0",
     "typescript": "6.0.3",
-    "vite": "^8.3.0",
+    "vite": "^8.3.7",
     "vitest": "^4.0.0"
   },
   "exports": {
