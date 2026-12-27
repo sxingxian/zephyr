@@ -1705,14 +1705,14 @@ describe('admin crons', () => {
   it('schedule with decreases: sends the first notice batch at once', async () => {
     world.rpc.admin_limits_schedule = () => ({
       version: 3,
-      effectiveAt: '2026-12-20T00:00:00Z',
+      effectiveAt: '2099-12-20T00:00:00Z',
       decreases: true,
     });
     world.rpc.limits_notices_due = () => [
-      { userId: MEI.id, email: MEI.email, version: 3, effectiveAt: '2026-12-20T00:00:00Z', changes: [] },
+      { userId: MEI.id, email: MEI.email, version: 3, effectiveAt: '2099-12-20T00:00:00Z', changes: [] },
     ];
     const s = await staff('owner');
-    await as(s, ADMIN8_API.limitsSchedule, { body: { effectiveAt: '2026-12-20T00:00:00Z', reason } });
+    await as(s, ADMIN8_API.limitsSchedule, { body: { effectiveAt: '2099-12-20T00:00:00Z', reason } });
     expect(world.emails.some((e) => e.to === MEI.email)).toBe(true);
   });
 
