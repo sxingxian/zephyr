@@ -294,5 +294,10 @@
     - A link outlives the session, so making a code needs a sign-in in the last 10 minutes, and the account is emailed.
       **Residual risk:** within those 10 minutes, a script on a library page (item 18) could make a code as it could
       make a share link. The member sees it in Settings and in the email, and can end it there.
+    - Superior Niko can show one page of this app in a frame, `/niko-link`, so that the person links it without
+      leaving Superior Niko. They must be signed in here and tap Allow; the page makes the same code and tells it to
+      `https://app.midnightpoetry.studio` alone. Only that address may frame it (its own `frame-ancestors`), its
+      policy allows less than the app's, and every other page stays unframeable. Signing in happens in a new tab,
+      never in the frame.
 
 See the design decisions doc and `docs/phase-8.md` for the details.

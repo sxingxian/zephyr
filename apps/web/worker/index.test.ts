@@ -316,3 +316,29 @@ describe('app Worker · HTML pages and AdSense', () => {
     expect(missing.headers.get('Cache-Control')).toBe('no-store');
   });
 });
+
+describe('the page Superior Niko shows to link Zephyr', () => {
+  it('may be framed by Superior Niko alone; every other page still by nobody', async () => {
+    const e = env();
+    const html = (r: Request) =>
+      new Response(`asset ${new URL(r.url).pathname}`, {
+        headers: { 'Content-Type': 'text/html', 'X-Frame-Options': 'DENY' },
+      });
+    e.assets.mockImplementation(async (r: Request) => html(r));
+    const get = (path: string) =>
+      worker.fetch(new Request(`https://zephyrapp.midnightpoetry.studio${path}`), e);
+    const link = await get('/niko-link');
+    expect(link.headers.get('Content-Security-Policy')).toMatch(
+      /^default-src 'none'; script-src 'self'; .*frame-ancestors https:\/\/app\.midnightpoetry\.studio;/,
+    );
+    expect(link.headers.get('X-Frame-Options')).toBeNull();
+    // Without these two its frame stays empty.
+    expect(link.headers.get('Cross-Origin-Embedder-Policy')).toBe('require-corp');
+    expect(link.headers.get('Cross-Origin-Resource-Policy')).toBe('same-site');
+    for (const path of ['/', '/settings/security', '/niko-link/x']) {
+      const res = await get(path);
+      expect(res.headers.get('X-Frame-Options')).toBe('DENY');
+      expect(res.headers.get('Content-Security-Policy')).toContain("frame-ancestors 'none'");
+    }
+  });
+});

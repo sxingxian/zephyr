@@ -18,7 +18,7 @@
  */
 import { readCookie, verifyAdsCookie } from '@zephyr/shared/ads-cookie';
 import { ADS_DOC_COOKIE, ADS_DOC_META, adsAllowedOn } from './adPages.js';
-import { APP_HEADERS, APP_HEADERS_FILE, appCsp } from './appHeaders.js';
+import { APP_HEADERS, APP_HEADERS_FILE, appCsp, NIKO_LINK, nikoLinkHeaders } from './appHeaders.js';
 import { GUEST_HEADERS } from './guestHeaders.js';
 
 interface Env {
@@ -181,6 +181,15 @@ export async function serveShell(request: Request, env: Env): Promise<Response> 
   return serveHtml(shell, env, { adPage: false });
 }
 
+/** The page that links Zephyr to Superior Niko (public/niko-link.html), with its own headers. */
+export async function serveNikoLink(request: Request, env: Pick<Env, 'ASSETS'>): Promise<Response> {
+  const res = await env.ASSETS.fetch(request);
+  const headers = new Headers(res.headers);
+  headers.delete('X-Frame-Options');
+  for (const [k, v] of Object.entries(nikoLinkHeaders())) headers.set(k, v);
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
 /** An HTML page from ASSETS, re-sent with the app's headers and the CSP variant AdSense calls for. */
 export async function serveHtml(request: Request, env: Env, o: { adPage?: boolean } = {}): Promise<Response> {
   const res = await env.ASSETS.fetch(request);
@@ -229,6 +238,7 @@ export default {
     if (pathname === APP_HEADERS_FILE || isStaticFile(pathname)) return env.ASSETS.fetch(request);
     if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
     if (pathname === '/index.html') return serveShell(request, env);
+    if (pathname === NIKO_LINK) return serveNikoLink(request, env);
     return serveHtml(request, env);
   },
 } satisfies ExportedHandler<Env>;

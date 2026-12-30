@@ -89,3 +89,28 @@ export const APP_HEADERS = {
 
 /** Written by scripts/csp.mjs next to the build: the inline script hashes the Worker needs at run time. */
 export const APP_HEADERS_FILE = '/app-headers.json';
+
+/**
+ * /niko-link: the page that links this app to Superior Niko, which shows it in a frame. Only that address may frame it,
+ * and it can do less than the app. Superior Niko's own pages frame nothing that doesn't send the two Cross-Origin headers.
+ */
+export const NIKO_LINK = '/niko-link';
+export function nikoLinkHeaders() {
+  const { 'X-Frame-Options': _, ...rest } = APP_HEADERS;
+  return {
+    ...rest,
+    'Content-Security-Policy': [
+      "default-src 'none'",
+      "script-src 'self'",
+      "style-src 'self'",
+      "connect-src 'self'",
+      'frame-ancestors https://app.midnightpoetry.studio',
+      "base-uri 'none'",
+      "form-action 'none'",
+      'upgrade-insecure-requests',
+    ].join('; '),
+    'Cross-Origin-Embedder-Policy': 'require-corp',
+    'Cross-Origin-Resource-Policy': 'same-site',
+    'Cache-Control': 'no-cache',
+  };
+}

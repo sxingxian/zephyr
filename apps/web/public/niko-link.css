@@ -1,0 +1,72 @@
+/* The page Superior Niko shows in a frame to link this app (niko-link.html). The same in every app but for the colour. */
+:root {
+  color-scheme: dark;
+  --accent: #9fc7ff;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: #07080f;
+  color: #eef2ff;
+  font:
+    16px / 1.5 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+main {
+  display: grid;
+  gap: 12px;
+  max-width: 480px;
+  margin: auto;
+  padding: 22px;
+}
+h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+p {
+  margin: 0;
+  color: #b6bfd3;
+}
+.small {
+  font-size: 14px;
+}
+#say {
+  color: #ffdca6;
+}
+#say:empty {
+  display: none;
+}
+button,
+a {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #07080f;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex" />
+    <title>Link Zephyr to Superior Niko</title>
+    <link rel="stylesheet" href="/niko-link.css" />
+    <script type="module" src="/niko-link.js"></script>
+  </head>
+  <body>
+    <main id="link" data-app="Zephyr" data-api="/api/v1/me/niko" data-again="/sign-in?reauth=1&amp;next=%2Fsettings%2Fsecurity">
+      <h1>Link Zephyr to Superior Niko</h1>
+      <p>It can tell you about your albums and the ones shared with you, your share links, what guests picked, and the people you named. It never sees a photo, a face, a link or a passcode, and can’t change anything.</p>
+      <p class="small">Its AI reads guests’ and people’s names only if you say yes there.</p>
+      <p id="say" role="status"></p>
+      <button id="allow" type="button" disabled>Allow</button>
+      <a id="sign-in" href="/sign-in" target="_blank" rel="noopener" hidden>Sign in to Zephyr</a>
+    </main>
+  </body>
+</html>
