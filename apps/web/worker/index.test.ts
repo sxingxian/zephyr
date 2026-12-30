@@ -182,7 +182,7 @@ describe('app Worker · HTML pages and AdSense', () => {
     expect(wide['script-src']).not.toContain("'unsafe-inline'");
     expect(wide['script-src']).not.toContain("'unsafe-eval'");
     expect(wide['object-src']).toEqual(["'none'"]);
-    expect(wide['frame-ancestors']).toEqual(["'none'"]);
+    expect(wide['frame-ancestors']).toEqual(['https://app.midnightpoetry.studio']);
   });
 
   it('gives the AdSense policy only to documents on ad pages; everything else (and /index.html) stays strict', async () => {
@@ -318,7 +318,7 @@ describe('app Worker · HTML pages and AdSense', () => {
 });
 
 describe('the page Superior Niko shows to link Zephyr', () => {
-  it('may be framed by Superior Niko alone; every other page still by nobody', async () => {
+  it('may be framed by Superior Niko alone; so may the app, which can do more', async () => {
     const e = env();
     const html = (r: Request) =>
       new Response(`asset ${new URL(r.url).pathname}`, {
@@ -332,13 +332,14 @@ describe('the page Superior Niko shows to link Zephyr', () => {
       /^default-src 'none'; script-src 'self'; .*frame-ancestors https:\/\/app\.midnightpoetry\.studio;/,
     );
     expect(link.headers.get('X-Frame-Options')).toBeNull();
-    // Without these two its frame stays empty.
     expect(link.headers.get('Cross-Origin-Embedder-Policy')).toBe('require-corp');
     expect(link.headers.get('Cross-Origin-Resource-Policy')).toBe('same-site');
     for (const path of ['/', '/settings/security', '/niko-link/x']) {
       const res = await get(path);
       expect(res.headers.get('X-Frame-Options')).toBe('DENY');
-      expect(res.headers.get('Content-Security-Policy')).toContain("frame-ancestors 'none'");
+      expect(res.headers.get('Content-Security-Policy')).toContain(
+        'frame-ancestors https://app.midnightpoetry.studio',
+      );
     }
   });
 });

@@ -25,7 +25,7 @@
 6. **Function privileges:** new functions start closed (`alter default privileges for role postgres revoke execute
    on functions from public`), and a SQL test fails if any public function is callable by `anon` or `authenticated`.
 7. **No PII in logs:** never log emails, raw IPs, tokens or passcodes.
-8. **Headers:** HSTS, `nosniff`, `frame-ancestors 'none'`, COOP, restrictive Permissions-Policy on every page.
+8. **Headers:** HSTS, `nosniff`, `frame-ancestors` (nobody; for the app, Superior Niko alone), COOP, restrictive Permissions-Policy on every page.
 9. **Supply chain:** lockfile installs only, pnpm `minimumReleaseAge` of one day, install scripts allow-listed,
    GitHub Actions pinned to commit SHAs, Dependabot, `pnpm audit` and a checksum-verified gitleaks scan in CI.
    Deploys run from main only, behind the `production` environment, and the Cloudflare token is given to the
@@ -294,7 +294,8 @@
     - A link outlives the session, so making a code needs a sign-in in the last 10 minutes, and the account is emailed.
       **Residual risk:** within those 10 minutes, a script on a library page (item 18) could make a code as it could
       make a share link. The member sees it in Settings and in the email, and can end it there.
-    - Superior Niko can show one page of this app in a frame, `/niko-link`, so that the person links it without
+    - Superior Niko opens this app inside itself, as a browser would, so `https://app.midnightpoetry.studio` alone may show it in a frame (`frame-ancestors`); no other site can. It can't read the app: `/niko-frame.js` tells it only the path of the open page, does what its back, forward and reload buttons ask, and opens other sites' pages in a tab of their own.
+    - Superior Niko also shows the page `/niko-link`, so that the person links it without
       leaving Superior Niko. They must be signed in here and tap Allow; the page makes the same code and tells it to
       `https://app.midnightpoetry.studio` alone. Only that address may frame it (its own `frame-ancestors`), its
       policy allows less than the app's, and every other page stays unframeable. Signing in happens in a new tab,

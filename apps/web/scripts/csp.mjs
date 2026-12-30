@@ -8,6 +8,9 @@ import { AD_PAGE_PATTERNS, ADS_DOC_META, adsAllowedOn } from '../worker/adPages.
 import { ADSENSE_SOURCES, APP_HEADERS, APP_HEADERS_FILE, appCsp } from '../worker/appHeaders.js';
 import { GUEST_HEADERS } from '../worker/guestHeaders.js';
 
+/** Superior Niko, the one page that may show the app in a frame. */
+const NIKO = 'https://app.midnightpoetry.studio';
+
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
 const walk = (d) =>
   readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
@@ -94,14 +97,16 @@ function checkPolicies(strict, widened) {
     if (script.some((s) => s === "'unsafe-inline'" || s === "'unsafe-eval'" || s === '*' || s === 'https:'))
       fail(`${name} script-src allows inline, eval or any host`);
     if (script.some((s) => s.includes('*'))) fail(`${name} script-src has a wildcard host`);
-    for (const d of ['object-src', 'base-uri', 'frame-ancestors'])
+    for (const d of ['object-src', 'base-uri'])
       if ((p.get(d) ?? []).join(' ') !== "'none'") fail(`${name} ${d} must be 'none'`);
+    if ((p.get('frame-ancestors') ?? []).join(' ') !== NIKO)
+      fail(`${name} frame-ancestors must be ${NIKO} alone`);
     if ((p.get('default-src') ?? []).join(' ') !== "'self'") fail(`${name} default-src must be 'self'`);
   }
   // The default policy names no Google host at all, and only Turnstile as a third party.
   if (/google|doubleclick|gstatic|adtrafficquality/.test(strict))
     fail('the default policy names a Google host');
-  const thirdParty = [...a.values()].flat().filter((s) => /^https:\/\//.test(s));
+  const thirdParty = [...a.values()].flat().filter((s) => /^https:\/\//.test(s) && s !== NIKO);
   if (thirdParty.some((s) => s !== 'https://challenges.cloudflare.com'))
     fail('the default policy allows a third party other than Turnstile');
   // The AdSense variant differs only by adding the listed Google hosts to the four listed directives.
