@@ -213,7 +213,8 @@ describe('pending deletion', () => {
     const router = renderAt('/albums');
     expect(await screen.findByText('Restore your account?')).toBeTruthy();
     expect(screen.getByText(/Your photos are kept until/)).toBeTruthy();
-    expect(screen.getByText('27 Nov')).toBeTruthy();
+    // The year is shown too once it is no longer the current one.
+    expect(screen.getByText(/^27 Nov( 2026)?$/)).toBeTruthy();
     expect(router.state.location.pathname).toBe('/albums');
     // No library requests while the account is scheduled for deletion.
     expect(calls.some((c) => c.url.startsWith('/api/v1/photos'))).toBe(false);
